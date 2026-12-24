@@ -27,7 +27,7 @@ function Post() {
   // Post should only be editable if user is author of the post
   const isAuthor = post && userData ? post.userId === userData.$id : false
 
-  const deletePost = async(post) =>{
+  const deletePost = async() =>{
     const status = await appWriteService.deletePost(post.$id)
     if(status){
       await appWriteService.deleteFile(post.featuredImage);

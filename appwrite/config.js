@@ -32,7 +32,7 @@ export class Service{
     // Also, we have to send the slug seperately, as syntax
     async updatePost(slug, {title, content, featuredImage, status}){
         try {
-            return this.databases.updateDocument(conf.appwriteDatabaseId, conf.appwriteCollectionId, slug, {title, content, featuredImage, status, userId});
+            return await this.databases.updateDocument(conf.appwriteDatabaseId, conf.appwriteCollectionId, slug, {title, content, featuredImage, status});
             // this returns the updated document
         } catch (error) {
             console.log("Appwrite Service :: updatePost :: error ", error)
@@ -42,7 +42,7 @@ export class Service{
 
     async deletePost(slug){
         try {
-            this.databases.deleteDocument(conf.appwriteDatabaseId, conf.appwriteCollectionId, slug);
+            await this.databases.deleteDocument(conf.appwriteDatabaseId, conf.appwriteCollectionId, slug);
             return true; //if deleted
         } catch (error) {
             console.log("Appwrite Service :: deletePost :: error ", error)
@@ -87,7 +87,7 @@ export class Service{
 
     async deleteFile(fileId){
         try {
-            this.storage.createFile(conf.appwriteBucketId, fileId);
+            await this.storage.deleteFile(conf.appwriteBucketId, fileId);
             return true
             // returns true once file is deleted
         } catch (error) {
